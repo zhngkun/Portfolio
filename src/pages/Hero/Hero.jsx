@@ -44,30 +44,29 @@ const GridBackground = () => {
 export default function Hero() {
   const words = [
     "Full Stack Developer",
-    "AI / ML Enthusiast",
-    "Python Developer",
-    "React Developer",
+    "Applied AI Engineer",
+    "AI Agent Builder",
+    "Computer Vision Developer",
   ];
 
   const [code] = useState(`
 const profile = {
     name: 'Duggineni Akhil',
-    title: 'Full Stack Developer | AI/ML Enthusiast | Problem Solver',
+    title: 'Full-Stack & Applied-AI Engineer',
     skills: [
-        'Python', 'JavaScript', 'React.js', 'Node.js',
-        'Express.js', 'TensorFlow', 'HTML5', 'CSS3', 'REST APIs',
-        'FastAPI', 'Git', 'Machine Learning', 'Computer Vision'
+        'Python', 'TypeScript', 'React', 'Next.js', 'Node.js',
+        'FastAPI', 'PostgreSQL', 'PyTorch', 'OpenCV',
+        'LLM Agents', 'RAG', 'MCP', 'Docker'
     ],
     hardWorker: true,
     quickLearner: true,
     problemSolver: true,
-    yearsOfExperience: 2, 
     hireable: function() {
         return (
             this.hardWorker &&
             this.problemSolver &&
-            this.skills.length >= 5 &&
-            this.yearsOfExperience >= 3
+            this.quickLearner &&
+            this.skills.length >= 5
         );
     }
 };
@@ -143,13 +142,7 @@ const profile = {
         >
           <div className="absolute inset-0"></div>
 
-          {/* Choose one of these background options */}
           <GridBackground />
-
-          {/* Or keep the original backgrounds if you prefer */}
-          {/* <HexagonBackground /> */}
-          {/* <AnimatedGrid /> */}
-          {/* <DotBackground /> */}
 
           {/* Meteors Effect */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -212,27 +205,30 @@ const profile = {
               {/* Description */}
               <div className="relative mb-8 sm:mb-12 max-w-xl">
                 <p className="text-base sm:text-xl text-gray-300/90 leading-relaxed">
-                  Passionate Full Stack Developer 🚀 | AI/ML Enthusiast 🔧 | Building
-                  intelligent systems and seamless web experiences 💻✨
+                  Full-stack and applied-AI engineer (B.Tech CSE, 2027) shipping LLM agents,
+                  computer-vision pipelines and production web apps with tests and live
+                  deployments. Open to internships from Jan 2027 and full-time roles.
                 </p>
               </div>
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 animate__animated animate__fadeInUp animate__delay-2s">
-                {/* View Projects Button */}
+                {/* GitHub Button */}
                 <a
                   href="https://github.com/Duggineniakhil"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-500 to-teal-400 p-0.5 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_2rem_-0.5rem_#60A5FA]"
                 >
                   <span className="block w-full px-6 sm:px-8 py-3 sm:py-4 rounded-[11px] bg-gray-900 transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-teal-400">
                     <span className="relative flex items-center justify-center gap-2 text-white font-medium">
-                      <span>Learn More</span>
+                      <span>View GitHub</span>
                       <i className="fas fa-arrow-right transform transition-all duration-300 group-hover:translate-x-1"></i>
                     </span>
                   </span>
                 </a>
 
-                {/* Contact Button */}
+                {/* Resume Button */}
                 <a
                   href="/Akhil_Duggineni_Resume.pdf"
                   target="_blank"
@@ -241,7 +237,7 @@ const profile = {
                 >
                   <span className="block w-full px-6 sm:px-8 py-3 sm:py-4 rounded-[11px] bg-gray-900 border border-gray-700/50 transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-gray-800 group-hover:to-gray-700">
                     <span className="relative flex items-center justify-center gap-2 text-gray-300 font-medium group-hover:text-white">
-                      <span>Get Resume</span>
+                      <span>View Resume</span>
                       <i className="fas fa-eye transform transition-all duration-300 group-hover:translate-y-1"></i>
                     </span>
                   </span>
@@ -268,7 +264,7 @@ const profile = {
             </div>
 
             {/* Right column - Code window */}
-            <div className="w-full lg:w-1/2 animate__animated animate__fadeInDown animate__delay-0.1s">
+            <div className="w-full lg:w-1/2 animate__animated animate__fadeInDown">
               <InteractiveTerminal initialCode={code} />
             </div>
           </div>
